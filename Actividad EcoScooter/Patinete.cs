@@ -2,14 +2,13 @@
 
 public class Patinete
 {
-    public string? Codigo { get; private set; }
-    public string? Modelo { get; private set; }
+    public string Codigo { get; private set; }
+    public string Modelo { get; private set; }
     public decimal PrecioMinuto { get; private set; }
     public int NivelBateria { get; private set; }
     public EstadoPatinete Estado { get; private set; }
 
-
-    public Patinete (string? codigo, string? modelo, decimal precioMinuto,  EstadoPatinete estado)
+    public Patinete (string codigo, string modelo, decimal precioMinuto,  EstadoPatinete estado)
     {
         Codigo = codigo;
         Modelo = modelo;
@@ -22,12 +21,12 @@ public class Patinete
     {
         if (Estado != EstadoPatinete.Libre)
         {
-            Console.WriteLine($"El patinete no está disponible");
+            throw new Exception("El patinete no está disponible");
         }
 
         if (NivelBateria <= 20)
         {
-            Console.WriteLine("Batería baja, operación cancelada. Vuelva más tarde cuando el patinete esté cargado.");
+            throw new Exception("Batería baja, operación cancelada. Vuelva más tarde cuando el patinete esté cargado.");
         }
 
         if (Estado == EstadoPatinete.Libre && NivelBateria >= 20)
@@ -51,11 +50,46 @@ public class Patinete
 
         if (tieneAveria) Estado = EstadoPatinete.Roto;
 
-        Console.WriteLine($"Gracias por usar nuestros servicios, el costo del alquiler son {CalcularCostoAlquiler(minutos):c}");
+        Console.WriteLine($"Gracias por usar nuestros servicios, el costo del alquiler son {Tarificador.CalcularCosto(PrecioMinuto, minutos):c}");
     }
 
-    public decimal CalcularCostoAlquiler(int minutos)
+    public void ReportarAveria()
     {
-        return PrecioMinuto * minutos;
+        if (Estado != EstadoPatinete.Roto)
+        {
+            Estado = EstadoPatinete.Roto;
+        }
+        else
+        {
+            Console.WriteLine("Su patinete está ya roto, ya se ha reportado la avería");
+        }
     }
+
+    public void EnviarAReparacion()
+    {
+        if (Estado == EstadoPatinete.Roto)
+        {
+            Console.WriteLine("Gracias por enviar a reparación el patinete.");
+            Estado = EstadoPatinete.Reparación;
+        }
+        else
+        {
+            Console.WriteLine("Su patinete no consta que esté averiado, por favor, reporte la avería antes.");
+        }
+    }
+
+    public void FinalizarReparación()
+    {
+        if (Estado == EstadoPatinete.Reparación)
+        {
+            Console.WriteLine("Gracias por confiar en nosotros, aquí tiene su patinete, hemos cargado la batería al 100%");
+            Estado = EstadoPatinete.Libre;
+            NivelBateria = 100;
+        }
+        else
+        {
+            Console.WriteLine("Su patinete está aún reparándose");
+        }
+    }
+
 }
