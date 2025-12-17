@@ -41,14 +41,16 @@ public class Patinete
         {
             Console.WriteLine(
                 "Ha ocurrido un error, el estado de su patinete es distinto a ocupado. ¡No tendrías que tenerlo alquilado!");
+            return;
         }
 
-        for (int i = minutos; i == 0; i--)
+        NivelBateria -= minutos / 5;
+        if (NivelBateria < 0)
         {
-            if (i % 5 == 0) NivelBateria--;
+            NivelBateria = 0;
         }
 
-        if (tieneAveria) Estado = EstadoPatinete.Roto;
+        Estado = tieneAveria ? EstadoPatinete.Roto : EstadoPatinete.Libre;
 
         Console.WriteLine($"Gracias por usar nuestros servicios, el costo del alquiler son {Tarificador.CalcularCosto(PrecioMinuto, minutos):c}");
     }

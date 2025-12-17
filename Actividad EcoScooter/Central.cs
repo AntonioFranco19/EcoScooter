@@ -45,18 +45,11 @@ public class Central
 
     public Patinete? BuscarPatinete(string codigo)
     {
-        Patinete? patineteEncontrado = null;
         foreach (var patinete in Patinetes)
         {
             if (patinete.Codigo.Equals(codigo))
             {
-                patineteEncontrado = new Patinete(patinete.Codigo, patinete.Modelo, patinete.PrecioMinuto, patinete.Estado);
-                return patineteEncontrado;
-            }
-
-            if (patineteEncontrado == null)
-            {
-                throw new Exception("Patinete no encontrado");
+                return patinete;
             }
         }
 

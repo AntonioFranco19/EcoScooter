@@ -46,8 +46,16 @@ namespace actividad_EcoScooter;
                             Patinete? patineteAAlquilar = ecoScooter.BuscarPatinete(cod1);
                             if (patineteAAlquilar != null)
                             {
-                                patineteAAlquilar.Alquilar();
-                                Console.WriteLine("¡Gracias por usar nuestros servivios!");
+                                try
+                                {
+                                    patineteAAlquilar.Alquilar();
+                                    Console.WriteLine("¡Gracias por usar nuestros servivios!");
+                                }
+                                catch (Exception ex)
+                                {
+                                    Console.WriteLine(ex.Message);
+                                }
+
                                 break;
                             }
                             Console.WriteLine("No se ha podido alquilar el patinete buscado");
@@ -55,14 +63,16 @@ namespace actividad_EcoScooter;
                         
                         case "4":
                             string cod2 = PedirCodigo();
-                            int minutos = PedirMinutos();
-                            bool averia = PreguntarSiAveria();
-                            
                             Patinete? patineteADevolver = ecoScooter.BuscarPatinete(cod2);
-
                             if (patineteADevolver != null)
                             {
+                                int minutos = PedirMinutos();
+                                bool averia = PreguntarSiAveria();
                                 patineteADevolver.Devolver(minutos, averia);
+                            }
+                            else
+                            {
+                                Console.WriteLine("El patinete no existe");
                             }
 
                             break;
@@ -152,23 +162,20 @@ namespace actividad_EcoScooter;
 
         public static bool PreguntarSiAveria()
         {
-            Console.WriteLine("¿Su patinete tiene alguna avería? responda 'si' o 'no'");
-            string? input = Console.ReadLine();
-            if (input == "si" || input == "no")
+            string? input;
+            do
             {
-                if (input == "si") input = "true";
-                if (input == "no") input = "false";
-            }
-            else
-            {
-                Console.WriteLine("Comandos no válidos");
-            }
+                Console.WriteLine("¿Su patinete tiene alguna avería? responda 'si' o 'no'");
+                input = Console.ReadLine();
+                if (input == "si" || input == "no")
+                {
+                    break;
+                }
 
-            if (bool.TryParse(input, out bool averia))
-            {
-                return averia;
-            }
-            throw new Exception("Formato no válido");
+                Console.WriteLine("Tiene que escribir 'si' o 'no'");
+            } while (true);
+
+            return input == "si";
         }
-        
+
     }
