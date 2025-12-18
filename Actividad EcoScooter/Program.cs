@@ -5,25 +5,18 @@ namespace actividad_EcoScooter;
     {
         public static void Main(string[] args)
         {
-            int idP = 0;
-            Patinete p1 = new Patinete($"B{++idP:00000}","Segway F3 Electric Scooter", (decimal)0.15, EstadoPatinete.Libre);
-            Patinete p2 = new Patinete($"B{++idP:00000}","SKukirin G2 Master", (decimal)0.10, EstadoPatinete.Libre);
-            Patinete p3 = new Patinete($"B{++idP:00000}","KuKirin — KuKirin G4 (versión 2025)", (decimal)0.183, EstadoPatinete.Libre);
-
+            
             Central ecoScooter = new Central();
-            ecoScooter.AñadirPatinete(p1);
-            ecoScooter.AñadirPatinete(p2);
-            ecoScooter.AñadirPatinete(p3);
 
             Console.WriteLine("Actividad realizada por Antonio Franco Cegarra");
             Console.WriteLine("======================================");
             Console.WriteLine(
                 "Bienvenido al sistema de gestión de movilidad sostenible EcoScooter. A continuación se le muestra un menú con nuestros diferentes servicios.");
-            Menu();
             
             bool repetir = true;
             do
             {
+                Menu();
                 string? input = Console.ReadLine();
                 if (input == null)
                 {
@@ -35,9 +28,11 @@ namespace actividad_EcoScooter;
                     {
                         case "1":
                             ecoScooter.Registrar();
+                            Console.WriteLine("");
                             break;
                         case "2":
                             ecoScooter.VerDisponibles();
+                            Console.WriteLine("");
                             break;
                         
                         case "3":
@@ -60,7 +55,8 @@ namespace actividad_EcoScooter;
                             {
                                 Console.WriteLine(e.Message);
                             }
-
+                            Console.WriteLine("");
+    
                             break;
                         
                         case "4":
@@ -83,36 +79,50 @@ namespace actividad_EcoScooter;
                             {
                                 Console.WriteLine(e.Message);
                             }
+                            Console.WriteLine("");
 
                             break;
                         
                         case "5":
                             try
                             {
-                                Console.WriteLine("Bienvenido a la gestión de averías de EcoScooter.");
-                                string cod3 = PedirCodigo();
-                                
-                                Patinete? patineteRoto = ecoScooter.BuscarPatinete(cod3);
                                 bool salir = false;
-
-                                if (patineteRoto != null)
-                                {
-                                    // bool averia2 = PreguntarSiAveria();
-                                    patineteRoto.ReportarAveria();
-                                    MenuMantenimiento();
-                                    Console.WriteLine("¿Que desea hacer con el patinete seleccionado?");
-                                    
+                                Console.WriteLine("Bienvenido a la gestión de averías de EcoScooter.");
                                     do
                                     {
+                                        MenuMantenimiento();
                                         string? input2 = Console.ReadLine();
                                         switch (input2)
                                         {
                                             case "1":
-                                                patineteRoto.EnviarAReparacion();
+                                                string cod3 = PedirCodigo();
+                                                // Console.WriteLine("¿Que desea hacer con el patinete seleccionado?");
+                                                Patinete? patineteRoto = ecoScooter.BuscarPatinete(cod3);
+
+                                                if (patineteRoto != null)
+                                                {
+                                                    patineteRoto.ReportarAveria();
+                                                    patineteRoto.EnviarAReparacion();
+                                                    Console.WriteLine("");
+                                                    break;
+                                                } 
+                                                Console.WriteLine("No se ha encontrado el patinete");
                                                 break;
+                                            
                                             case "2":
-                                                patineteRoto.FinalizarReparación();
+                                                string cod4 = PedirCodigo();
+                                                // Console.WriteLine("¿Que desea hacer con el patinete seleccionado?");
+                                                Patinete? patineteRoto2 = ecoScooter.BuscarPatinete(cod4);
+
+                                                if (patineteRoto2 != null)
+                                                {
+                                                    patineteRoto2.FinalizarReparacion();
+                                                    Console.WriteLine("");
+                                                    break;
+                                                }
+                                                Console.WriteLine("No se ha encontrado el patinete");
                                                 break;
+                                            
                                             case "exit" :
                                                 Console.WriteLine("Gracias por usar la gestión de mantenimeinto.");
                                                 salir = true;
@@ -122,17 +132,14 @@ namespace actividad_EcoScooter;
                                                 break;
                                         }
                                     } while (!salir);
-
                                     Menu();
-                                    break;
-
-                                }
-                                Console.WriteLine("No hemos encontrado el patinete solicitado.");
+                                
                             }
                             catch (Exception e)
                             {
                                 Console.WriteLine(e.Message);
                             }
+                            Console.WriteLine("");
 
                             break;
                         

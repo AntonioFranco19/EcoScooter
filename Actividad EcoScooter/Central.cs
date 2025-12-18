@@ -12,6 +12,7 @@ public class Central
 
     public void AñadirPatinete(Patinete p)
     {
+            
         Patinetes.Add(p);
     }
     public void Registrar()
@@ -38,7 +39,7 @@ public class Central
             if ((patinete.Estado == EstadoPatinete.Libre) && (patinete.NivelBateria >= 20))
             {
                 Console.WriteLine(
-                    $"Modelo: {patinete.Modelo}, código:{patinete.Codigo}, Precio por minuto:{patinete.PrecioMinuto}");
+                    $"Modelo: {patinete.Modelo}, código:{patinete.Codigo}, Precio por minuto:{patinete.PrecioMinuto}, Batería: {patinete.NivelBateria}");
             }
         }
     }
@@ -74,8 +75,13 @@ public class Central
             {
                 throw new Exception("Información inválida");
             }
+
+            if (costoDecimal <= 0)
+            {
+                throw new Exception("No puede introducir un valor negativo.");
+            }
             
-            Patinete patinete = new Patinete($"A{++_idPatinete:00000}" , modelo, costoDecimal, EstadoPatinete.Libre);
+            Patinete patinete = new Patinete($"A{++_idPatinete:000}" , modelo, costoDecimal, EstadoPatinete.Libre);
             
             return patinete;
     }

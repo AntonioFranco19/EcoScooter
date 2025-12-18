@@ -33,7 +33,7 @@ public class Patinete
         {
             Console.WriteLine($"Gracias por confiar en nosotros, se ha alquilado el patín con código {Codigo}");
             Estado = EstadoPatinete.Ocupado;
-        } 
+        }
     }
 
     public void Devolver(int minutos, bool tieneAveria)
@@ -82,7 +82,7 @@ public class Patinete
         }
     }
 
-    public void FinalizarReparación()
+    public void FinalizarReparacion()
     {
         if (Estado == EstadoPatinete.Reparación)
         {
