@@ -32,6 +32,7 @@ public class Patinete
         if (Estado == EstadoPatinete.Libre && NivelBateria >= 20)
         {
             Console.WriteLine($"Gracias por confiar en nosotros, se ha alquilado el patín con código {Codigo}");
+            Estado = EstadoPatinete.Ocupado;
         } 
     }
 
@@ -59,19 +60,20 @@ public class Patinete
     {
         if (Estado != EstadoPatinete.Roto)
         {
+            Console.WriteLine("Sentimos lo ocurrido, se ha reportado la avería.");
             Estado = EstadoPatinete.Roto;
         }
         else
         {
-            Console.WriteLine("Su patinete está ya roto, ya se ha reportado la avería");
+            Console.WriteLine("Ya se ha reportado la avería en este modelo. Le avisaremos en cuanto esté reparado.");
         }
     }
 
     public void EnviarAReparacion()
     {
-        if (Estado == EstadoPatinete.Roto)
+        if (Estado == EstadoPatinete.Roto || Estado == EstadoPatinete.Libre)
         {
-            Console.WriteLine("Gracias por enviar a reparación el patinete.");
+            Console.WriteLine("El patinete está reparándose...");
             Estado = EstadoPatinete.Reparación;
         }
         else
@@ -90,7 +92,7 @@ public class Patinete
         }
         else
         {
-            Console.WriteLine("Su patinete está aún reparándose");
+            Console.WriteLine("Su patinete está aún reparándose o nos consta que está ya reparado.");
         }
     }
 
